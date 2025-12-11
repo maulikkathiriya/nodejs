@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File & Button Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        h1 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<h1>File & Button Demo</h1>
+
+<button onclick="createFile()">Create File</button>
+<button onclick="openFileDialog()">Open File Browser</button>
+<button id="clickMeBtn">Click Me</button>
+
+<input type="file" id="fileInput" style="display:none;">
+
+<script>
+    function createFile() {
+        alert('File creation happens on the server (Node.js), not in the browser!');
+    }
+
+    function openFileDialog() {
+        document.getElementById('fileInput').click();
+    }
+
+    document.getElementById('fileInput').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            alert('File selected: ' + file.name);
+            console.log('File:', file);
+        }
+    });
+
+    let btn = document.getElementById('clickMeBtn');
+    btn.addEventListener('click', () => {
+        console.log('Button clicked!');
+        alert('Hello! Button was clicked!');
+    });
+</script>
+
+</body>
+</html>
